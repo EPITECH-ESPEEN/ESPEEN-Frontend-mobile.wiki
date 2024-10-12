@@ -459,3 +459,23 @@ Where:
 We track features and fixes using GitHub issues.
 Before starting on a task, check the issue board to see if the task is already defined.
 Always reference relevant issues in your pull requests and commit messages to provide context for your changes.
+
+## 8. **Authentication using Redux**
+
+To handle authentication and user management we use redux.
+
+<br>
+
+### Get user informations
+- Datas are stored in `redux.state.auth.user`
+- You can use `useSelector()` to get the `state.auth`
+- If you just need to check if the user is authenticated without getting all the informations, you can use `redux.state.isAuthenticated`
+- `const { isAuthenticated } = useSelector((state) => state.auth);`
+
+<br>
+
+### Authentication persistence
+- [Official documentation](https://blog.logrocket.com/persist-state-redux-persist-redux-toolkit-react/)
+- We use `persist-redux` to keep the user connected.
+- To completely logout the user, you need to `persist.purge()` to remove the connected user from the persistence.
+![image](https://github.com/user-attachments/assets/714306d8-3089-4a7f-85bb-dc19470e2322)
